@@ -1,0 +1,36 @@
+# -*- coding: utf-8 -*-
+"""在原生成会话里补发第 2 批触发 → 等 6 张 → 导出 b2（保持与 b1 同一画风上下文）。"""
+import os
+import sys
+sys.path.insert(0, r"C:\Users\Administrator\.workbuddy\skills\zodiac-wallpaper-pipeline\scripts")
+import auto_gen as ag                          # noqa: E402
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+BATCH = r"F:\WorkBuddyAssets\12星座壁纸\2026-09-27_粉晶蝶翼冰纱"
+raw = os.path.join(BATCH, "fetched_raw")
+os.makedirs(raw, exist_ok=True)
+
+p = sync_playwright().start()
+b = p.chromium.connect_over_cdp(ag.CDP)
+page = None
+for ctx in b.contexts:
+    for x in ctx.pages:
+        if "chatgpt.com" in (x.url or "").lower() and "/c/" in (x.url or ""):
+            page = x
+            break
+    if page:
+        break
+if page is None:
+    print("NO_SESSION_PAGE")
+    raise SystemExit(1)
+print("会话:", page.url)
+page.bring_to_front()
+tab = ag.Tab(page)
+
+base = tab.n_assistant()
+print("当前 assistant 消息数:", base)
+tab.send_text(ag.BATCH2_MSG, "第2批（天秤~双鱼）")
+tab.wait_n_wallpapers(6, timeout=900, label="第2批")
+tab.export_wallpapers_after_last(raw, "b2", expect=6)
+print("第 2 批完成")
+p.stop()

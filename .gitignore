@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+*.bak*
+.DS_Store
+
+# 运行日志 / 调试产物（不进仓库）
+*.log
+scripts/.workbuddy/
+scripts/*_calib*.txt
+scripts/*_cover_*.txt
+scripts/wechat_draftlist.png
+_theme_popoapple.md
+
+# 用户私有配置（由 setup_wizard.py 生成，不入库）
+config/profile.json
+
+# 历史归档脚本（开发者本地留底，不随库分发）
+scripts/_archive/
+
+# 临时 / 未收录的调试脚本（对所有未入库的新文件生效；已入库的诊断脚本不受影响）
+scripts/_*.py
+scripts/make_contact_sheet.py
+scripts/publish_draft.py
+scripts/reset_editor_for_rebuild.py
+scripts/retitle_draft.py
+scripts/topic_gen.py
